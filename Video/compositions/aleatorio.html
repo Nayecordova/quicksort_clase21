@@ -1,0 +1,238 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+    }
+    .ale-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 86px 140px;
+      display: flex;
+      flex-direction: column;
+    }
+    .ale-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .ale-head h2 {
+      font-family: var(--font-display);
+      font-size: 66px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .ale-case {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+    }
+    .ale-array {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      color: var(--color-ink);
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 12px;
+      padding: 18px 28px;
+      margin-bottom: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 6px 0 #e2ded6;
+      align-self: flex-start;
+    }
+    .ale-array .arrow {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+    .ale-panel {
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 16px;
+      padding: 46px 52px;
+      box-shadow: 0 10px 0 #e2ded6;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .ale-scale-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+      margin-bottom: -14px;
+    }
+    .ale-row {
+      display: grid;
+      grid-template-columns: 300px 1fr 290px;
+      align-items: center;
+      gap: 36px;
+    }
+    .ale-label {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ale-label.winner {
+      color: var(--color-accent);
+    }
+    .ale-track {
+      position: relative;
+      height: 68px;
+      background: #efece6;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .ale-bar {
+      position: absolute;
+      inset: 0;
+      background: var(--color-tile);
+      border-radius: 10px;
+      transform-origin: left center;
+    }
+    .ale-bar.winner {
+      background: var(--color-accent);
+    }
+    .ale-metrics {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ale-comp {
+      font-weight: 700;
+      font-size: 38px;
+      color: var(--color-ink);
+    }
+    .ale-comp.winner {
+      color: var(--color-accent);
+    }
+    .ale-swaps {
+      color: var(--color-muted);
+      font-size: 28px;
+    }
+    .ale-takeaway {
+      margin-top: 40px;
+      font-family: var(--font-body);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+    .ale-takeaway .accent {
+      color: var(--color-accent);
+    }
+  </style>
+
+  <div id="root" data-composition-id="aleatorio" data-width="1920" data-height="1080">
+    <div id="ale-stage" class="ale-wrap clip" data-start="0" data-duration="8" data-track-index="0">
+      <div id="ale-head" class="ale-head">
+        <h2>Caso 1: arreglo aleatorio</h2>
+        <span class="ale-case">Main.java · escala común: 0–28 comparaciones</span>
+      </div>
+
+      <div id="ale-arr" class="ale-array">
+        <span>[38, 27, 43, 3, 9, 82, 10]</span>
+        <span class="arrow">→</span>
+        <span>[3, 9, 10, 27, 38, 43, 82]</span>
+      </div>
+
+      <div id="ale-panel" class="ale-panel">
+        <div class="ale-scale-head">
+          <span>Estrategia</span>
+          <span>comparaciones (escala máx. 28)</span>
+          <span>Métricas reales</span>
+        </div>
+
+        <div class="ale-row">
+          <div class="ale-label winner">Pivote final</div>
+          <div class="ale-track">
+            <div id="ale-bar-final" class="ale-bar winner"></div>
+          </div>
+          <div id="ale-m-final" class="ale-metrics">
+            <span class="ale-comp winner">comp = 11</span>
+            <span class="ale-swaps">intercambios = 5</span>
+          </div>
+        </div>
+
+        <div class="ale-row">
+          <div class="ale-label">Pivote central</div>
+          <div class="ale-track">
+            <div id="ale-bar-central" class="ale-bar"></div>
+          </div>
+          <div id="ale-m-central" class="ale-metrics">
+            <span class="ale-comp">comp = 17</span>
+            <span class="ale-swaps">intercambios = 9</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="ale-takeaway" class="ale-takeaway" data-hold>
+        En este arreglo aleatorio, <span class="accent">pivote final</span> realizó menos comparaciones e intercambios.
+      </p>
+      <p id="ale-delta" class="ale-case" style="margin-top: 14px; color: #1f5eff; font-weight: 700;">
+        11 vs 17 comp · 5 vs 9 intercambios
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ale-head", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#ale-arr", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.2);
+    tl.fromTo("#ale-panel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.35);
+
+    // Barras reales a escala común 0..28 (11/28 = 0.3929, 17/28 = 0.6071)
+    tl.fromTo(
+      "#ale-bar-final",
+      { scaleX: 0 },
+      { scaleX: 11 / 28, duration: 0.85, ease: "power4.out" },
+      1.2
+    );
+    tl.fromTo(
+      "#ale-m-final",
+      { opacity: 0, x: 14 },
+      { opacity: 1, x: 0, duration: 0.36, ease: "expo.out" },
+      1.65
+    );
+
+    tl.fromTo(
+      "#ale-bar-central",
+      { scaleX: 0 },
+      { scaleX: 17 / 28, duration: 1.0, ease: "power4.out" },
+      2.1
+    );
+    tl.fromTo(
+      "#ale-m-central",
+      { opacity: 0, x: 14 },
+      { opacity: 1, x: 0, duration: 0.36, ease: "expo.out" },
+      2.65
+    );
+
+    tl.fromTo(
+      "#ale-takeaway",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" },
+      3.4
+    );
+    tl.fromTo(
+      "#ale-delta",
+      { opacity: 0, x: -16 },
+      { opacity: 1, x: 0, duration: 0.38, ease: "expo.out" },
+      4.9
+    );
+
+    tl.to("#ale-stage", { opacity: 0, y: -20, duration: 0.26, ease: "power3.in" }, 7.68);
+
+    window.__timelines["aleatorio"] = tl;
+  </script>
+</template>

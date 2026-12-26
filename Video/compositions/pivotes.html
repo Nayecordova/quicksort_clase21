@@ -1,0 +1,199 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+    }
+    .piv-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 86px 96px;
+      display: flex;
+      flex-direction: column;
+    }
+    .piv-title {
+      font-family: var(--font-display);
+      font-size: 66px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      margin-bottom: 12px;
+    }
+    .piv-sub {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+      margin-bottom: 48px;
+    }
+    .piv-lanes {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .piv-lane {
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 16px;
+      padding: 32px 34px;
+      box-shadow: 0 8px 0 #e2ded6;
+      display: grid;
+      grid-template-columns: 968px 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+    .piv-lane.is-central {
+      border-color: var(--color-accent);
+      box-shadow: 0 8px 0 #cfdcff;
+    }
+    .piv-lane-name {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .piv-lane.is-central .piv-lane-name {
+      color: var(--color-accent);
+    }
+    .piv-code {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      line-height: 1.55;
+      color: var(--color-ink);
+      background: #f5f3ef;
+      border-radius: 10px;
+      padding: 18px 22px;
+      white-space: nowrap;
+    }
+    .piv-code-hl {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+    .piv-mini-rail {
+      position: relative;
+      height: 112px;
+      width: 656px;
+    }
+    .piv-mini-tile {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 96px;
+      height: 98px;
+      border-radius: 10px;
+      background: var(--color-tile);
+      color: #f8f7f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 700;
+      box-shadow: 0 6px 0 #d6d2ca;
+    }
+    .piv-mini-tile.is-pivot {
+      background: var(--color-accent);
+      box-shadow: 0 6px 0 #153fb0;
+    }
+    .piv-note {
+      margin-top: 32px;
+      font-family: var(--font-body);
+      font-size: 30px;
+      color: var(--color-muted);
+    }
+    .piv-note strong {
+      color: var(--color-ink);
+    }
+  </style>
+
+  <div id="root" data-composition-id="pivotes" data-width="1920" data-height="1080">
+    <div id="piv-stage" class="piv-wrap clip" data-start="0" data-duration="7.5" data-track-index="0">
+      <h2 id="piv-title" class="piv-title">Dos líneas cambian la historia</h2>
+      <p id="piv-sub" class="piv-sub">src/QuickSortPivotes.java · ambos reutilizan ParticionadorLomuto</p>
+
+      <div class="piv-lanes">
+        <div id="piv-lane-final" class="piv-lane">
+          <div>
+            <div class="piv-lane-name">ordenarPivoteFinal</div>
+            <div class="piv-code">
+              int pivote = particionador.particionar(arr, izq, der);
+            </div>
+          </div>
+          <div class="piv-mini-rail">
+            <div class="piv-mini-tile" style="left: 0">18</div>
+            <div class="piv-mini-tile" style="left: 112px">7</div>
+            <div class="piv-mini-tile" style="left: 224px">25</div>
+            <div class="piv-mini-tile" style="left: 336px">4</div>
+            <div class="piv-mini-tile" style="left: 448px">15</div>
+            <div class="piv-mini-tile is-pivot" style="left: 560px">10</div>
+          </div>
+        </div>
+
+        <div id="piv-lane-central" class="piv-lane is-central">
+          <div>
+            <div class="piv-lane-name">ordenarPivoteCentral</div>
+            <div class="piv-code">
+              <div id="piv-l1" class="piv-code-hl">int medio = izq + (der - izq) / 2;</div>
+              <div id="piv-l2" class="piv-code-hl">particionador.intercambiar(arr, medio, der);</div>
+              <div>int pivote = particionador.particionar(arr, izq, der);</div>
+            </div>
+          </div>
+          <div class="piv-mini-rail">
+            <div id="pc-18" class="piv-mini-tile">18</div>
+            <div id="pc-7" class="piv-mini-tile">7</div>
+            <div id="pc-25" class="piv-mini-tile is-pivot">25</div>
+            <div id="pc-4" class="piv-mini-tile">4</div>
+            <div id="pc-15" class="piv-mini-tile">15</div>
+            <div id="pc-10" class="piv-mini-tile">10</div>
+          </div>
+        </div>
+      </div>
+
+      <p id="piv-note" class="piv-note">
+        <strong>izq=0, der=5</strong> → <strong>medio = 2 (valor 25)</strong> pasa al final.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const MP = 112;
+
+    tl.set("#pc-18", { x: 0 * MP, y: 0 }, 0);
+    tl.set("#pc-7", { x: 1 * MP, y: 0 }, 0);
+    tl.set("#pc-25", { x: 2 * MP, y: 0 }, 0);
+    tl.set("#pc-4", { x: 3 * MP, y: 0 }, 0);
+    tl.set("#pc-15", { x: 4 * MP, y: 0 }, 0);
+    tl.set("#pc-10", { x: 5 * MP, y: 0 }, 0);
+
+    tl.fromTo("#piv-title", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 0);
+    tl.fromTo("#piv-sub", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power3.out" }, 0.12);
+    tl.fromTo("#piv-lane-final", { opacity: 0, x: -42 }, { opacity: 1, x: 0, duration: 0.48, ease: "expo.out" }, 0.25);
+    tl.fromTo("#piv-lane-central", { opacity: 0, x: 42 }, { opacity: 1, x: 0, duration: 0.52, ease: "expo.out" }, 0.65);
+
+    // Resaltado secuencial de las dos líneas añadidas
+    tl.fromTo("#piv-l1", { opacity: 0.35 }, { opacity: 1, duration: 0.3, ease: "power3.out" }, 1.9);
+    tl.fromTo("#pc-25", { scale: 1 }, { scale: 1.12, duration: 0.25, ease: "power3.out" }, 2.0);
+    tl.to("#pc-25", { scale: 1, duration: 0.25, ease: "power3.inOut" }, 2.3);
+
+    tl.fromTo("#piv-l2", { opacity: 0.35 }, { opacity: 1, duration: 0.3, ease: "power3.out" }, 3.1);
+
+    // Swap físico medio (idx=2, valor 25) ↔ der (idx=5, valor 10)
+    tl.to("#pc-25", { x: 5 * MP, duration: 0.72, ease: "power3.inOut" }, 3.45);
+    tl.to("#pc-25", { y: -46, duration: 0.36, ease: "power2.out" }, 3.45);
+    tl.to("#pc-25", { y: 0, duration: 0.36, ease: "power2.in" }, 3.81);
+
+    tl.to("#pc-10", { x: 2 * MP, duration: 0.72, ease: "power3.inOut" }, 3.45);
+    tl.to("#pc-10", { y: 40, duration: 0.36, ease: "power2.out" }, 3.45);
+    tl.to("#pc-10", { y: 0, duration: 0.36, ease: "power2.in" }, 3.81);
+
+    tl.fromTo("#piv-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.38, ease: "expo.out" }, 3.8);
+
+    tl.to("#piv-stage", { opacity: 0, y: -20, duration: 0.26, ease: "power3.in" }, 7.18);
+
+    window.__timelines["pivotes"] = tl;
+  </script>
+</template>

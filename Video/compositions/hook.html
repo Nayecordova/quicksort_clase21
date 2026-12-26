@@ -1,0 +1,218 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+    }
+    .hook-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 110px 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .hook-kicker {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--color-muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 24px;
+    }
+    .hook-title {
+      font-family: var(--font-display);
+      font-size: 88px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      max-width: 1480px;
+      margin-bottom: 72px;
+      color: var(--color-ink);
+    }
+    .hook-title .accent {
+      color: var(--color-accent);
+    }
+    .hook-rail {
+      position: relative;
+      width: 1296px;
+      height: 224px;
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 16px;
+      padding: 26px 36px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 10px 0 #e2ded6;
+    }
+    .hook-tiles {
+      position: relative;
+      display: flex;
+      gap: 32px;
+      width: 100%;
+    }
+    .hook-tile {
+      width: 172px;
+      height: 146px;
+      border-radius: 12px;
+      background: var(--color-tile);
+      color: #f8f7f4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 0 #d6d2ca;
+      position: relative;
+    }
+    .hook-tile.is-pivot {
+      background: var(--color-accent);
+      box-shadow: 0 8px 0 #153fb0;
+    }
+    .hook-tile-val {
+      font-family: var(--font-mono);
+      font-size: 56px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .hook-tile-idx {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: rgba(248, 247, 244, 0.72);
+      margin-top: 8px;
+    }
+    .hook-tile.is-pivot .hook-tile-idx {
+      color: #eef3ff;
+    }
+    .hook-pivot-callout {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+    .hook-pivot-bar {
+      width: 56px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 3px;
+    }
+    .hook-sub {
+      margin-left: 16px;
+      font-family: var(--font-body);
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--color-muted);
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-stage" class="hook-wrap clip" data-start="0" data-duration="5.5" data-track-index="0">
+      <div id="hook-kicker" class="hook-kicker">clase22u3_quicksort_base · src/Main.java</div>
+      <h1 id="hook-title" class="hook-title">
+        ¿Cuántas <span class="accent">comparaciones</span><br />cuesta ordenar?
+      </h1>
+
+      <div id="hook-rail" class="hook-rail">
+        <div class="hook-tiles">
+          <div id="hook-t0" class="hook-tile">
+            <span class="hook-tile-val">18</span>
+            <span class="hook-tile-idx">[0]</span>
+          </div>
+          <div id="hook-t1" class="hook-tile">
+            <span class="hook-tile-val">7</span>
+            <span class="hook-tile-idx">[1]</span>
+          </div>
+          <div id="hook-t2" class="hook-tile">
+            <span class="hook-tile-val">25</span>
+            <span class="hook-tile-idx">[2]</span>
+          </div>
+          <div id="hook-t3" class="hook-tile">
+            <span class="hook-tile-val">4</span>
+            <span class="hook-tile-idx">[3]</span>
+          </div>
+          <div id="hook-t4" class="hook-tile">
+            <span class="hook-tile-val">15</span>
+            <span class="hook-tile-idx">[4]</span>
+          </div>
+          <div id="hook-t5" class="hook-tile is-pivot">
+            <span class="hook-tile-val">10</span>
+            <span class="hook-tile-idx">[5]</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="hook-callout" class="hook-pivot-callout">
+        <span class="hook-pivot-bar"></span>
+        <span>pivote = arr[5] = 10</span>
+        <span class="hook-sub">ParticionadorLomuto · muestra real</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 legible (thumbnail): el riel y el título entran rápido y con peso
+    tl.fromTo(
+      "#hook-kicker",
+      { opacity: 0.4, y: -12 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#hook-title",
+      { opacity: 0.7, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#hook-rail",
+      { opacity: 0.85, y: 24 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" },
+      0
+    );
+
+    // Las 6 fichas encajan sobre el riel en secuencia rápida
+    ["#hook-t0", "#hook-t1", "#hook-t2", "#hook-t3", "#hook-t4", "#hook-t5"].forEach((sel, idx) => {
+      tl.fromTo(
+        sel,
+        { opacity: 0, y: -56 },
+        { opacity: 1, y: 0, duration: 0.46, ease: "back.out(1.2)" },
+        0.18 + idx * 0.08
+      );
+    });
+
+    // Destaque físico del pivote 10 (último elemento)
+    tl.fromTo(
+      "#hook-t5",
+      { scale: 1 },
+      { scale: 1.07, duration: 0.24, ease: "power3.out" },
+      1.1
+    );
+    tl.to("#hook-t5", { scale: 1, duration: 0.28, ease: "power3.inOut" }, 1.38);
+
+    tl.fromTo(
+      "#hook-callout",
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" },
+      1.2
+    );
+
+    // Salida limpia y breve antes de pasar al riel de Lomuto
+    tl.to(
+      "#hook-stage",
+      { opacity: 0, y: -20, duration: 0.26, ease: "power3.in" },
+      5.18
+    );
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

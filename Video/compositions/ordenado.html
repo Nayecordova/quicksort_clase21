@@ -1,0 +1,273 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+    }
+    .ord-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 86px 140px;
+      display: flex;
+      flex-direction: column;
+    }
+    .ord-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 22px;
+    }
+    .ord-head h2 {
+      font-family: var(--font-display);
+      font-size: 66px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .ord-case {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+    }
+    .ord-splits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .ord-split-card {
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 14px;
+      padding: 24px 32px;
+      box-shadow: 0 6px 0 #e2ded6;
+    }
+    .ord-split-card.alert {
+      border-color: var(--color-alert);
+      box-shadow: 0 6px 0 #f3cfc6;
+    }
+    .ord-split-card.accent {
+      border-color: var(--color-accent);
+      box-shadow: 0 6px 0 #cfdcff;
+    }
+    .ord-split-title {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .ord-split-card.alert .ord-split-title {
+      color: var(--color-alert);
+    }
+    .ord-split-card.accent .ord-split-title {
+      color: var(--color-accent);
+    }
+    .ord-split-desc {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-ink);
+    }
+    .ord-panel {
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 16px;
+      padding: 46px 52px;
+      box-shadow: 0 10px 0 #e2ded6;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .ord-scale-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+      margin-bottom: -14px;
+    }
+    .ord-row {
+      display: grid;
+      grid-template-columns: 300px 1fr 290px;
+      align-items: center;
+      gap: 36px;
+    }
+    .ord-label {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ord-label.alert {
+      color: var(--color-alert);
+    }
+    .ord-label.accent {
+      color: var(--color-accent);
+    }
+    .ord-track {
+      position: relative;
+      height: 68px;
+      background: #efece6;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .ord-bar {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      transform-origin: left center;
+    }
+    .ord-bar.alert {
+      background: var(--color-alert);
+    }
+    .ord-bar.accent {
+      background: var(--color-accent);
+    }
+    .ord-metrics {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ord-comp {
+      font-weight: 700;
+      font-size: 38px;
+    }
+    .ord-comp.alert {
+      color: var(--color-alert);
+    }
+    .ord-comp.accent {
+      color: var(--color-accent);
+    }
+    .ord-swaps {
+      color: var(--color-muted);
+      font-size: 28px;
+    }
+    .ord-takeaway {
+      margin-top: 38px;
+      font-family: var(--font-body);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+    .ord-takeaway .alert {
+      color: var(--color-alert);
+    }
+    .ord-takeaway .accent {
+      color: var(--color-accent);
+    }
+  </style>
+
+  <div id="root" data-composition-id="ordenado" data-width="1920" data-height="1080">
+    <div id="ord-stage" class="ord-wrap clip" data-start="0" data-duration="9" data-track-index="0">
+      <div id="ord-head" class="ord-head">
+        <h2>Caso 2: arreglo ya ordenado</h2>
+        <span class="ord-case">{1, 2, 3, 4, 5, 6, 7, 8} · escala común: 0–28</span>
+      </div>
+
+      <div class="ord-splits">
+        <div id="ord-card-final" class="ord-split-card alert">
+          <div class="ord-split-title">Final: pivote = 8 (el mayor)</div>
+          <div class="ord-split-desc">[1,2,3,4,5,6,7] | 8 | [ ]</div>
+        </div>
+        <div id="ord-card-central" class="ord-split-card accent">
+          <div class="ord-split-title">Central: medio=3 → pivote = 4</div>
+          <div class="ord-split-desc">[1,2,3] | 4 | [5,6,7,8]</div>
+        </div>
+      </div>
+
+      <div id="ord-panel" class="ord-panel">
+        <div class="ord-scale-head">
+          <span>Estrategia</span>
+          <span>comparaciones (escala máx. 28)</span>
+          <span>Métricas reales</span>
+        </div>
+
+        <div class="ord-row">
+          <div class="ord-label alert">Pivote final</div>
+          <div class="ord-track">
+            <div id="ord-bar-final" class="ord-bar alert"></div>
+          </div>
+          <div id="ord-m-final" class="ord-metrics">
+            <span class="ord-comp alert">comp = 28</span>
+            <span class="ord-swaps">intercambios = 0</span>
+          </div>
+        </div>
+
+        <div class="ord-row">
+          <div class="ord-label accent">Pivote central</div>
+          <div class="ord-track">
+            <div id="ord-bar-central" class="ord-bar accent"></div>
+          </div>
+          <div id="ord-m-central" class="ord-metrics">
+            <span class="ord-comp accent">comp = 13</span>
+            <span class="ord-swaps">intercambios = 8</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="ord-takeaway" class="ord-takeaway" data-hold>
+        En este caso ordenado, <span class="alert">pivote final</span> sube a 28 comparaciones y <span class="accent">central</span> baja a 13.
+      </p>
+      <p id="ord-delta" class="ord-case" style="margin-top: 12px; color: #1f5eff; font-weight: 700;">
+        15 comparaciones menos · 8 intercambios en pivote central
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ord-head", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#ord-card-final", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.25);
+    tl.fromTo("#ord-card-central", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.55);
+    tl.fromTo("#ord-panel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.9);
+
+    // El pico real de 28 comparaciones llena el 100% de la escala común 0..28
+    tl.fromTo(
+      "#ord-bar-final",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 1.25, ease: "power4.out" },
+      1.85
+    );
+    tl.fromTo(
+      "#ord-m-final",
+      { opacity: 0, scale: 0.94 },
+      { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.4)" },
+      2.65
+    );
+
+    // Pivote central: 13/28 = 0.4643
+    tl.fromTo(
+      "#ord-bar-central",
+      { scaleX: 0 },
+      { scaleX: 13 / 28, duration: 0.9, ease: "power4.out" },
+      3.15
+    );
+    tl.fromTo(
+      "#ord-m-central",
+      { opacity: 0, x: 14 },
+      { opacity: 1, x: 0, duration: 0.36, ease: "expo.out" },
+      3.65
+    );
+
+    tl.fromTo(
+      "#ord-takeaway",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" },
+      4.45
+    );
+    tl.fromTo(
+      "#ord-delta",
+      { opacity: 0, x: -16 },
+      { opacity: 1, x: 0, duration: 0.36, ease: "expo.out" },
+      6.05
+    );
+
+    tl.to("#ord-stage", { opacity: 0, y: -20, duration: 0.26, ease: "power3.in" }, 8.68);
+
+    window.__timelines["ordenado"] = tl;
+  </script>
+</template>

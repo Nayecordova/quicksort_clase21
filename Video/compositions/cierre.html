@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+    }
+    .end-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 96px 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .end-title {
+      font-family: var(--font-display);
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      max-width: 1440px;
+      margin-bottom: 48px;
+    }
+    .end-title .accent {
+      color: var(--color-accent);
+    }
+    .end-table {
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 0 #e2ded6;
+      margin-bottom: 44px;
+    }
+    .end-row {
+      display: grid;
+      grid-template-columns: 480px 1fr 1fr;
+      padding: 26px 42px;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-variant-numeric: tabular-nums;
+      border-top: 2px solid #efece6;
+    }
+    .end-row.head {
+      border-top: none;
+      background: #f5f3ef;
+      color: var(--color-muted);
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .end-case-name {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+    .end-win {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+    .end-alert {
+      color: var(--color-alert);
+      font-weight: 700;
+    }
+    .end-caveat {
+      border-left: 6px solid var(--color-accent);
+      padding-left: 28px;
+      font-family: var(--font-body);
+      font-size: 32px;
+      line-height: 1.35;
+      color: var(--color-ink);
+      max-width: 1480px;
+      margin-bottom: 36px;
+    }
+    .end-foot {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+    }
+    .end-credits {
+      margin-top: 14px;
+      font-family: var(--font-body);
+      font-size: 28px;
+      color: var(--color-muted);
+    }
+  </style>
+
+  <div id="root" data-composition-id="cierre" data-width="1920" data-height="1080">
+    <div id="end-stage" class="end-wrap clip" data-start="0" data-duration="5" data-track-index="0">
+      <h2 id="end-title" class="end-title">
+        El pivote define cómo se <span class="accent">divide</span> el trabajo.
+      </h2>
+
+      <div id="end-table" class="end-table">
+        <div class="end-row head">
+          <span>Caso en Main.java</span>
+          <span>Pivote final (comp / swap)</span>
+          <span>Pivote central (comp / swap)</span>
+        </div>
+        <div class="end-row">
+          <span class="end-case-name">Aleatorio (7 elem.)</span>
+          <span class="end-win">11 / 5</span>
+          <span>17 / 9</span>
+        </div>
+        <div class="end-row">
+          <span class="end-case-name">Ordenado (8 elem.)</span>
+          <span class="end-alert">28 / 0</span>
+          <span class="end-win">13 / 8</span>
+        </div>
+      </div>
+
+      <p id="end-caveat" class="end-caveat">
+        La ventaja del pivote central observada corresponde a nuestros casos de prueba, no a una garantía universal.
+      </p>
+
+      <div id="end-foot" class="end-foot">
+        src/ParticionadorLomuto.java · QuickSortPivotes.java · MetricasQuickSort.java · Main.java
+      </div>
+      <div id="end-credits" class="end-credits">
+        Música: "Tech Live" Kevin MacLeod (incompetech.com), CC BY 4.0 · SFX: Kenney Interface Sounds (CC0)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#end-title", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 0);
+    tl.fromTo("#end-table", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.48, ease: "expo.out" }, 0.2);
+    tl.fromTo("#end-caveat", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.55);
+    tl.fromTo("#end-foot", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power3.out" }, 0.85);
+    tl.fromTo("#end-credits", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power3.out" }, 0.95);
+
+    // Mantiene el cierre inmóvil más de 3.8 s para lectura cómoda
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

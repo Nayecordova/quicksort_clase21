@@ -1,0 +1,215 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Fondo piedra cálida","default":"#F2F0EC"},
+    {"id":"color-surface","type":"color","label":"Superficie riel","default":"#FFFFFF"},
+    {"id":"color-tile","type":"color","label":"Ficha grafito","default":"#181A1F"},
+    {"id":"color-ink","type":"color","label":"Tinta principal","default":"#111317"},
+    {"id":"color-muted","type":"color","label":"Texto secundario","default":"#575B63"},
+    {"id":"color-accent","type":"color","label":"Acento cobalto","default":"#1F5EFF"},
+    {"id":"color-alert","type":"color","label":"Alerta pico 28","default":"#D94826"},
+    {"id":"font-display","type":"string","label":"Fuente display","default":"Outfit"},
+    {"id":"font-body","type":"string","label":"Fuente cuerpo","default":"Inter"},
+    {"id":"font-mono","type":"string","label":"Fuente código y cifras","default":"JetBrains Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #f2f0ec;
+        --color-surface: #ffffff;
+        --color-tile: #181a1f;
+        --color-ink: #111317;
+        --color-muted: #575b63;
+        --color-accent: #1f5eff;
+        --color-alert: #d94826;
+        --font-display: "Outfit", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        color: var(--color-ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .stage-bg {
+        position: absolute;
+        inset: 0;
+        background-color: var(--color-ground);
+        background-image:
+          linear-gradient(to right, rgba(24, 26, 31, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(24, 26, 31, 0.055) 1px, transparent 1px);
+        background-size: 80px 80px;
+        z-index: 0;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="50"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Fondo continuo de la mesa de pruebas (sin degradados oscuros ni banding) -->
+      <div class="stage-bg" data-layout-ignore></div>
+
+      <!-- Escenas modulares: 0.0 s -> 50.0 s (1500 frames @ 30 fps) -->
+      <div
+        id="hook"
+        class="scene-host clip"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="lomuto"
+        class="scene-host clip"
+        data-composition-id="lomuto"
+        data-composition-src="compositions/lomuto.html"
+        data-start="5.5"
+        data-duration="15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="pivotes"
+        class="scene-host clip"
+        data-composition-id="pivotes"
+        data-composition-src="compositions/pivotes.html"
+        data-start="20.5"
+        data-duration="7.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="aleatorio"
+        class="scene-host clip"
+        data-composition-id="aleatorio"
+        data-composition-src="compositions/aleatorio.html"
+        data-start="28"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="ordenado"
+        class="scene-host clip"
+        data-composition-id="ordenado"
+        data-composition-src="compositions/ordenado.html"
+        data-start="36"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="cierre"
+        class="scene-host clip"
+        data-composition-id="cierre"
+        data-composition-src="compositions/cierre.html"
+        data-start="45"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Música de fondo: "Tech Live" — Kevin MacLeod (incompetech.com), CC BY 4.0 -->
+      <audio
+        id="bgm-tech-live"
+        class="clip"
+        src="assets/audio/tech-live.mp3"
+        data-start="0"
+        data-duration="50"
+        data-volume="0.22"
+        data-fade-in="0.6"
+        data-fade-out="2.0"
+        data-track-index="2"
+      ></audio>
+
+      <!-- Efectos de sonido CC0 (Kenney — Interface Sounds).
+           Nota: los whooshes de Qvantor (Freesound) requieren iniciar sesión para descargar
+           el archivo original, por lo que no se descargaron; se usan transiciones open_00x.ogg CC0. -->
+      <audio id="sfx-hook-land" class="clip" src="assets/audio/kenney-interface-sounds/Audio/drop_001.ogg" data-start="0.42" data-duration="0.45" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-hook-pivot" class="clip" src="assets/audio/kenney-interface-sounds/Audio/select_001.ogg" data-start="1.14" data-duration="0.50" data-volume="0.50" data-track-index="3"></audio>
+
+      <audio id="sfx-tr-lomuto" class="clip" src="assets/audio/kenney-interface-sounds/Audio/open_001.ogg" data-start="5.50" data-duration="0.50" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-lom-c1" class="clip" src="assets/audio/kenney-interface-sounds/Audio/tick_001.ogg" data-start="8.03" data-duration="0.30" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx-lom-c2" class="clip" src="assets/audio/kenney-interface-sounds/Audio/tick_002.ogg" data-start="9.68" data-duration="0.30" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx-lom-s1" class="clip" src="assets/audio/kenney-interface-sounds/Audio/switch_001.ogg" data-start="10.23" data-duration="0.45" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx-lom-c3" class="clip" src="assets/audio/kenney-interface-sounds/Audio/tick_004.ogg" data-start="12.18" data-duration="0.30" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx-lom-c4" class="clip" src="assets/audio/kenney-interface-sounds/Audio/tick_001.ogg" data-start="13.73" data-duration="0.30" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx-lom-s2" class="clip" src="assets/audio/kenney-interface-sounds/Audio/switch_002.ogg" data-start="14.28" data-duration="0.45" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx-lom-c5" class="clip" src="assets/audio/kenney-interface-sounds/Audio/tick_002.ogg" data-start="16.38" data-duration="0.30" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx-lom-s3" class="clip" src="assets/audio/kenney-interface-sounds/Audio/switch_003.ogg" data-start="17.78" data-duration="0.45" data-volume="0.58" data-track-index="3"></audio>
+      <audio id="sfx-lom-ok" class="clip" src="assets/audio/kenney-interface-sounds/Audio/confirmation_001.ogg" data-start="18.53" data-duration="0.60" data-volume="0.48" data-track-index="3"></audio>
+
+      <audio id="sfx-tr-pivotes" class="clip" src="assets/audio/kenney-interface-sounds/Audio/open_002.ogg" data-start="20.50" data-duration="0.50" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-piv-l1" class="clip" src="assets/audio/kenney-interface-sounds/Audio/click_001.ogg" data-start="22.43" data-duration="0.30" data-volume="0.42" data-track-index="3"></audio>
+      <audio id="sfx-piv-l2" class="clip" src="assets/audio/kenney-interface-sounds/Audio/click_002.ogg" data-start="23.63" data-duration="0.28" data-volume="0.42" data-track-index="3"></audio>
+      <audio id="sfx-piv-swap" class="clip" src="assets/audio/kenney-interface-sounds/Audio/switch_004.ogg" data-start="23.98" data-duration="0.45" data-volume="0.56" data-track-index="3"></audio>
+
+      <audio id="sfx-tr-aleatorio" class="clip" src="assets/audio/kenney-interface-sounds/Audio/open_003.ogg" data-start="28.00" data-duration="0.50" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-ale-final" class="clip" src="assets/audio/kenney-interface-sounds/Audio/select_002.ogg" data-start="29.68" data-duration="0.45" data-volume="0.50" data-track-index="3"></audio>
+      <audio id="sfx-ale-central" class="clip" src="assets/audio/kenney-interface-sounds/Audio/click_003.ogg" data-start="30.68" data-duration="0.30" data-volume="0.44" data-track-index="3"></audio>
+      <audio id="sfx-ale-delta" class="clip" src="assets/audio/kenney-interface-sounds/Audio/pluck_001.ogg" data-start="32.93" data-duration="0.45" data-volume="0.42" data-track-index="3"></audio>
+
+      <audio id="sfx-tr-ordenado" class="clip" src="assets/audio/kenney-interface-sounds/Audio/open_004.ogg" data-start="36.00" data-duration="0.50" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-ord-28" class="clip" src="assets/audio/kenney-interface-sounds/Audio/bong_001.ogg" data-start="38.68" data-duration="0.60" data-volume="0.62" data-track-index="3"></audio>
+      <audio id="sfx-ord-13" class="clip" src="assets/audio/kenney-interface-sounds/Audio/select_003.ogg" data-start="39.68" data-duration="0.45" data-volume="0.50" data-track-index="3"></audio>
+      <audio id="sfx-ord-delta" class="clip" src="assets/audio/kenney-interface-sounds/Audio/pluck_002.ogg" data-start="42.08" data-duration="0.45" data-volume="0.42" data-track-index="3"></audio>
+
+      <audio id="sfx-tr-cierre" class="clip" src="assets/audio/kenney-interface-sounds/Audio/confirmation_002.ogg" data-start="45.00" data-duration="0.70" data-volume="0.44" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,408 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+    }
+    .lom-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 86px 140px 80px;
+      display: flex;
+      flex-direction: column;
+    }
+    .lom-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+    }
+    .lom-title-block h2 {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--color-ink);
+    }
+    .lom-title-block p {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+    }
+    .lom-counters {
+      display: flex;
+      gap: 28px;
+    }
+    .lom-stat {
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 12px;
+      padding: 16px 28px;
+      min-width: 230px;
+      box-shadow: 0 6px 0 #e2ded6;
+    }
+    .lom-stat-label {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+    }
+    .lom-stat-valwrap {
+      position: relative;
+      height: 56px;
+      margin-top: 4px;
+    }
+    .lom-stat-num {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 48px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-ink);
+    }
+    .lom-stat-num.is-hidden {
+      opacity: 0;
+    }
+    .lom-stat-num.accent {
+      color: var(--color-accent);
+    }
+
+    /* Riel físico con 6 posiciones fijas (pitch = 204px) */
+    .lom-bench {
+      position: relative;
+      margin: 20px auto 0;
+      width: 1440px;
+      height: 416px;
+    }
+    .lom-ptr-j-track,
+    .lom-ptr-i-track {
+      position: absolute;
+      width: 1320px;
+      height: 52px;
+    }
+    .lom-ptr-j-track {
+      top: 0;
+      left: 120px;
+    }
+    .lom-ptr-i-track {
+      top: 356px;
+      left: 0;
+      width: 1440px;
+    }
+    .lom-ptr {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 168px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .lom-ptr-j {
+      color: var(--color-ink);
+      opacity: 0;
+    }
+    .lom-ptr-i {
+      color: var(--color-accent);
+    }
+
+    .lom-rail {
+      position: absolute;
+      top: 64px;
+      left: 84px;
+      width: 1272px;
+      height: 274px;
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 16px;
+      box-shadow: 0 10px 0 #e2ded6;
+    }
+    .lom-zone-le {
+      position: absolute;
+      top: 12px;
+      bottom: 62px;
+      left: 16px;
+      width: 196px;
+      border-radius: 10px;
+      background: rgba(31, 94, 255, 0.12);
+      border: 2px dashed rgba(31, 94, 255, 0.45);
+      transform-origin: left center;
+      opacity: 0;
+    }
+    .lom-slots-layer {
+      position: absolute;
+      top: 30px;
+      left: 36px;
+      width: 1200px;
+      height: 230px;
+    }
+    .lom-slot-idx {
+      position: absolute;
+      top: 194px;
+      width: 168px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--color-muted);
+    }
+    .lom-tile {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 168px;
+      height: 146px;
+      border-radius: 12px;
+      background: var(--color-tile);
+      color: #f8f7f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 56px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 8px 0 #d6d2ca;
+      z-index: 2;
+    }
+    .lom-tile.is-pivot {
+      background: var(--color-accent);
+      box-shadow: 0 8px 0 #153fb0;
+      z-index: 3;
+    }
+
+    /* Tira de estado: muestra exactamente cada paso de ParticionadorLomuto */
+    .lom-status {
+      position: relative;
+      margin: 44px auto 0;
+      width: 1272px;
+      height: 126px;
+      background: var(--color-surface);
+      border: 2px solid #d6d2ca;
+      border-radius: 14px;
+      box-shadow: 0 6px 0 #e2ded6;
+      overflow: hidden;
+    }
+    .lom-step {
+      position: absolute;
+      inset: 0;
+      padding: 0 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 32px;
+    }
+    .lom-step.is-hidden {
+      opacity: 0;
+    }
+    .lom-step-code {
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+    .lom-step-tag {
+      font-family: var(--font-body);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--color-muted);
+    }
+    .lom-step-tag.yes {
+      color: var(--color-accent);
+    }
+    .lom-step-tag.done {
+      color: var(--color-accent);
+    }
+  </style>
+
+  <div id="root" data-composition-id="lomuto" data-width="1920" data-height="1080">
+    <div id="lom-stage" class="lom-wrap clip" data-start="0" data-duration="15" data-track-index="0">
+      <div id="lom-head" class="lom-head">
+        <div class="lom-title-block">
+          <h2>Particionamiento Lomuto</h2>
+          <p>arr[j] &lt;= pivote · pivote = arr[5] = 10</p>
+        </div>
+        <div class="lom-counters">
+          <div class="lom-stat">
+            <div class="lom-stat-label">comp</div>
+            <div class="lom-stat-valwrap">
+              <span id="c0" class="lom-stat-num">0</span>
+              <span id="c1" class="lom-stat-num is-hidden">1</span>
+              <span id="c2" class="lom-stat-num is-hidden">2</span>
+              <span id="c3" class="lom-stat-num is-hidden">3</span>
+              <span id="c4" class="lom-stat-num is-hidden">4</span>
+              <span id="c5" class="lom-stat-num accent is-hidden">5</span>
+            </div>
+          </div>
+          <div class="lom-stat">
+            <div class="lom-stat-label">intercambios</div>
+            <div class="lom-stat-valwrap">
+              <span id="s0" class="lom-stat-num">0</span>
+              <span id="s1" class="lom-stat-num is-hidden">1</span>
+              <span id="s2" class="lom-stat-num is-hidden">2</span>
+              <span id="s3" class="lom-stat-num accent is-hidden">3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lom-bench" class="lom-bench">
+        <div class="lom-ptr-j-track">
+          <div id="ptr-j" class="lom-ptr lom-ptr-j">j ↓</div>
+        </div>
+
+        <div class="lom-rail">
+          <div id="lom-zone" class="lom-zone-le" data-layout-ignore></div>
+          <div class="lom-slots-layer">
+            <div id="t18" class="lom-tile">18</div>
+            <div id="t7" class="lom-tile">7</div>
+            <div id="t25" class="lom-tile">25</div>
+            <div id="t4" class="lom-tile">4</div>
+            <div id="t15" class="lom-tile">15</div>
+            <div id="t10" class="lom-tile is-pivot">10</div>
+
+            <div class="lom-slot-idx" style="left: 0">0</div>
+            <div class="lom-slot-idx" style="left: 204px">1</div>
+            <div class="lom-slot-idx" style="left: 408px">2</div>
+            <div class="lom-slot-idx" style="left: 612px">3</div>
+            <div class="lom-slot-idx" style="left: 816px">4</div>
+            <div class="lom-slot-idx" style="left: 1020px">5</div>
+          </div>
+        </div>
+
+        <div class="lom-ptr-i-track">
+          <div id="ptr-i" class="lom-ptr lom-ptr-i">↑ i</div>
+        </div>
+      </div>
+
+      <div id="lom-status" class="lom-status">
+        <div id="st-init" class="lom-step">
+          <span class="lom-step-code">i = -1 · pivote = arr[5] = 10</span>
+          <span class="lom-step-tag">Inicio de particionar(muestra, 0, 5)</span>
+        </div>
+        <div id="st-j0" class="lom-step is-hidden">
+          <span class="lom-step-code">j=0: 18 &lt;= 10</span>
+          <span class="lom-step-tag">No · i permanece en -1</span>
+        </div>
+        <div id="st-j1" class="lom-step is-hidden">
+          <span class="lom-step-code">j=1: 7 &lt;= 10</span>
+          <span class="lom-step-tag yes">Sí · i=0 · intercambiar(0, 1)</span>
+        </div>
+        <div id="st-j2" class="lom-step is-hidden">
+          <span class="lom-step-code">j=2: 25 &lt;= 10</span>
+          <span class="lom-step-tag">No · i permanece en 0</span>
+        </div>
+        <div id="st-j3" class="lom-step is-hidden">
+          <span class="lom-step-code">j=3: 4 &lt;= 10</span>
+          <span class="lom-step-tag yes">Sí · i=1 · intercambiar(1, 3)</span>
+        </div>
+        <div id="st-j4" class="lom-step is-hidden">
+          <span class="lom-step-code">j=4: 15 &lt;= 10</span>
+          <span class="lom-step-tag">No · termina ciclo for</span>
+        </div>
+        <div id="st-end" class="lom-step is-hidden">
+          <span class="lom-step-code">intercambiar(2, 5) → pivoteIdx = 2</span>
+          <span class="lom-step-tag done">[7, 4, 10, 18, 15, 25]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = 204; // pitch exacto entre posiciones
+    const I_OFFSET = 120; // desplaza track i para cubrir i = -1 sin salir del contenedor
+
+    // Estados iniciales inmediatos fuera del timeline (sin drift ni flash en frame 0)
+    gsap.set("#t18", { x: 0 * P, y: 0 });
+    gsap.set("#t7", { x: 1 * P, y: 0 });
+    gsap.set("#t25", { x: 2 * P, y: 0 });
+    gsap.set("#t4", { x: 3 * P, y: 0 });
+    gsap.set("#t15", { x: 4 * P, y: 0 });
+    gsap.set("#t10", { x: 5 * P, y: 0 });
+    gsap.set("#ptr-j", { x: 0, opacity: 0 });
+    gsap.set("#ptr-i", { x: 0, opacity: 1 });
+    gsap.set("#lom-zone", { scaleX: 0, opacity: 0 });
+
+    const setStep = (prev, next, t) => {
+      tl.to(prev, { opacity: 0, duration: 0.1 }, t);
+      tl.fromTo(next, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, t + 0.08);
+    };
+    const bumpCounter = (prev, next, t) => {
+      tl.set(prev, { opacity: 0 }, t);
+      tl.fromTo(next, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.16, ease: "back.out(1.4)" }, t);
+    };
+    const swapTiles = (a, b, xA, xB, t, dur = 0.54) => {
+      tl.set(a, { zIndex: 6 }, t);
+      tl.set(b, { zIndex: 4 }, t);
+      tl.to(a, { x: xB, duration: dur, ease: "power3.inOut" }, t);
+      tl.to(a, { y: -74, duration: dur / 2, ease: "power2.out" }, t);
+      tl.to(a, { y: 0, duration: dur / 2, ease: "power2.in" }, t + dur / 2);
+
+      tl.to(b, { x: xA, duration: dur, ease: "power3.inOut" }, t);
+      tl.to(b, { y: 28, duration: dur / 2, ease: "power2.out" }, t);
+      tl.to(b, { y: 0, duration: dur / 2, ease: "power2.in" }, t + dur / 2);
+      tl.set(a, { zIndex: 2 }, t + dur);
+      tl.set(b, { zIndex: 2 }, t + dur);
+    };
+
+    // Entrada de escena
+    tl.fromTo("#lom-head", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 0);
+    tl.fromTo("#lom-bench", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.48, ease: "expo.out" }, 0.08);
+    tl.fromTo("#lom-status", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.22);
+
+    // j = 0: 18 <= 10 ? NO (mantiene #st-init visible >= 2.2 s antes de cambiar)
+    tl.fromTo("#ptr-j", { x: 0 * P, opacity: 0 }, { x: 0 * P, opacity: 1, duration: 0.28, ease: "power3.out" }, 2.35);
+    setStep("#st-init", "#st-j0", 2.4);
+    bumpCounter("#c0", "#c1", 2.5);
+
+    // j = 1: 7 <= 10 ? SÍ -> i=0, swap(0, 1)
+    tl.to("#ptr-j", { x: 1 * P, duration: 0.3, ease: "power3.inOut" }, 3.85);
+    setStep("#st-j0", "#st-j1", 4.05);
+    bumpCounter("#c1", "#c2", 4.15);
+    tl.to("#ptr-i", { x: I_OFFSET + 0 * P, duration: 0.3, ease: "power3.out" }, 4.5);
+    tl.fromTo("#lom-zone", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.6);
+    swapTiles("#t7", "#t18", 1 * P, 0 * P, 4.7, 0.54);
+    bumpCounter("#s0", "#s1", 4.8);
+
+    // j = 2: 25 <= 10 ? NO
+    tl.to("#ptr-j", { x: 2 * P, duration: 0.3, ease: "power3.inOut" }, 6.35);
+    setStep("#st-j1", "#st-j2", 6.55);
+    bumpCounter("#c2", "#c3", 6.65);
+
+    // j = 3: 4 <= 10 ? SÍ -> i=1, swap(1, 3)
+    tl.to("#ptr-j", { x: 3 * P, duration: 0.3, ease: "power3.inOut" }, 7.9);
+    setStep("#st-j2", "#st-j3", 8.1);
+    bumpCounter("#c3", "#c4", 8.2);
+    tl.to("#ptr-i", { x: I_OFFSET + 1 * P, duration: 0.3, ease: "power3.out" }, 8.55);
+    tl.to("#lom-zone", { scaleX: 2.04, duration: 0.34, ease: "power3.out" }, 8.65);
+    swapTiles("#t4", "#t18", 3 * P, 1 * P, 8.75, 0.58);
+    bumpCounter("#s1", "#s2", 8.85);
+
+    // j = 4: 15 <= 10 ? NO
+    tl.to("#ptr-j", { x: 4 * P, duration: 0.3, ease: "power3.inOut" }, 10.55);
+    setStep("#st-j3", "#st-j4", 10.75);
+    bumpCounter("#c4", "#c5", 10.85);
+
+    // Cierre: swap(i+1=2, der=5) -> [7, 4, 10, 18, 15, 25], pivoteIdx = 2
+    tl.to("#ptr-j", { opacity: 0, duration: 0.2 }, 11.95);
+    tl.to("#ptr-i", { x: I_OFFSET + 2 * P, duration: 0.3, ease: "power3.inOut" }, 12.0);
+    setStep("#st-j4", "#st-end", 12.1);
+    swapTiles("#t10", "#t25", 5 * P, 2 * P, 12.25, 0.62);
+    bumpCounter("#s2", "#s3", 12.35);
+
+    // Confirmación visual sobre la posición final del pivote
+    tl.to("#t10", { scale: 1.08, duration: 0.2, ease: "power3.out" }, 13.0);
+    tl.to("#t10", { scale: 1, duration: 0.25, ease: "power3.inOut" }, 13.22);
+
+    // Salida
+    tl.to("#lom-stage", { opacity: 0, y: -20, duration: 0.26, ease: "power3.in" }, 14.68);
+
+    window.__timelines["lomuto"] = tl;
+  </script>
+</template>

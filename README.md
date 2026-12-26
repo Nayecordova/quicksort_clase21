@@ -35,3 +35,13 @@ En la carpeta Video/ de este proyecto crea un video .mp4 con sonido (musica de f
 
 ## 4. Entrega en GitHub y Moodle
 Sube tu codigo completado y tu carpeta `Video/` (con el `.mp4` generado o el enlace en caso de superar 100 MB) directamente a tu **repositorio publico de GitHub** y envia tu informe PDF (usando **`Plantilla_Informe_Practica_Con_IA_ESPAM.docx`**, secciones `1.`–`5.3` con `4.1`–`4.6` y Conclusiones/Recomendaciones en el punto `5`) en Moodle. La instalacion, ejecucion de la Skill `hyperframes` y el video `.mp4` con sonido se revisan y califican mediante **capturas de pantalla en el documento**.
+
+## 5. Créditos de audio del video (`Video/assets/audio/`)
+
+```text
+"Tech Live" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+```
+
+- **Efectos de sonido:** *Interface Sounds (1.0)* — Kenney (`https://kenney.nl/assets/interface-sounds`), licencia **CC0 1.0 Universal** (`http://creativecommons.org/publicdomain/zero/1.0/`).
