@@ -1,0 +1,84 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Fondo","default":"#171A1F"},
+    {"id":"color-final","type":"color","label":"Pista pivote final","default":"#F5A623"},
+    {"id":"color-central","type":"color","label":"Pista pivote central","default":"#26C281"},
+    {"id":"color-ink","type":"color","label":"Texto","default":"#F4F1EA"},
+    {"id":"font-display","type":"string","label":"Fuente display","default":"Outfit"},
+    {"id":"font-mono","type":"string","label":"Fuente cifras","default":"JetBrains Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #171a1f;
+        --color-final: #f5a623;
+        --color-central: #26c281;
+        --color-ink: #f4f1ea;
+        --font-display: "Outfit", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        font-family: var(--font-display);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="45"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="race-hook" class="scene-host clip" data-composition-id="race-hook" data-composition-src="compositions/race-hook.html" data-start="0" data-duration="6" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="race-engine" class="scene-host clip" data-composition-id="race-engine" data-composition-src="compositions/race-engine.html" data-start="6" data-duration="10" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="race-random" class="scene-host clip" data-composition-id="race-random" data-composition-src="compositions/race-random.html" data-start="16" data-duration="8" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="race-sorted" class="scene-host clip" data-composition-id="race-sorted" data-composition-src="compositions/race-sorted.html" data-start="24" data-duration="10" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="race-close" class="scene-host clip" data-composition-id="race-close" data-composition-src="compositions/race-close.html" data-start="34" data-duration="11" data-track-index="1" data-track-kind="graphics"></div>
+
+      <audio id="race-bgm" class="clip" src="assets/audio/tech-live.mp3" data-start="0" data-duration="45" data-volume="0.18" data-fade-in="0.8" data-fade-out="2.2" data-track-index="2"></audio>
+      <audio id="race-start" class="clip" src="assets/audio/kenney-interface-sounds/Audio/confirmation_001.ogg" data-start="1.2" data-duration="0.29" data-volume="0.48" data-track-index="3"></audio>
+      <audio id="race-engine-tick" class="clip" src="assets/audio/kenney-interface-sounds/Audio/click_002.ogg" data-start="8.2" data-duration="0.01" data-volume="0.42" data-track-index="3"></audio>
+      <audio id="race-random-tick" class="clip" src="assets/audio/kenney-interface-sounds/Audio/tick_002.ogg" data-start="18.4" data-duration="0.02" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="race-sorted-impact" class="clip" src="assets/audio/kenney-interface-sounds/Audio/bong_001.ogg" data-start="28.8" data-duration="0.12" data-volume="0.62" data-track-index="3"></audio>
+      <audio id="race-central-win" class="clip" src="assets/audio/kenney-interface-sounds/Audio/confirmation_002.ogg" data-start="31.4" data-duration="0.54" data-volume="0.52" data-track-index="3"></audio>
+      <audio id="race-close-sfx" class="clip" src="assets/audio/kenney-interface-sounds/Audio/pluck_002.ogg" data-start="40.8" data-duration="0.16" data-volume="0.42" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

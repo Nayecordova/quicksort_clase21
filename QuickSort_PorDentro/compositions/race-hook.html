@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#171A1F; color:#F4F1EA; }
+    .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(244,241,234,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.045) 1px,transparent 1px); background-size:96px 96px; }
+    .eyebrow { position:absolute; left:118px; top:112px; font:700 30px/1 "JetBrains Mono"; color:#26C281; }
+    .question { position:absolute; left:112px; top:170px; width:1320px; font:800 76px/.98 "Outfit"; letter-spacing:-.035em; }
+    .array { position:absolute; left:112px; top:620px; display:flex; gap:18px; }
+    .tile { width:178px; height:178px; display:grid; place-items:center; border:3px solid #4B505A; border-radius:18px; background:#24272D; font:800 64px "JetBrains Mono"; }
+    .race-line { position:absolute; left:112px; right:112px; top:850px; height:5px; background:#4B505A; }
+  </style>
+  <div id="root" data-composition-id="race-hook" data-width="1920" data-height="1080">
+    <div class="grid" data-layout-ignore></div>
+    <p id="race-hook-eyebrow" class="eyebrow clip" data-start="0" data-duration="5.8">CASO DE PRUEBA 01</p>
+    <h1 id="race-hook-question" class="question clip" data-start=".35" data-duration="5.5">¿Puede frenar QuickSort un arreglo ya ordenado?</h1>
+    <div id="race-hook-array" class="array clip" data-start="1.1" data-duration="4.7">
+      <div class="tile">1</div><div class="tile">2</div><div class="tile">3</div><div class="tile">4</div>
+      <div class="tile">5</div><div class="tile">6</div><div class="tile">7</div><div class="tile">8</div>
+    </div>
+    <div id="race-hook-line" class="race-line clip" data-start="1.2" data-duration="4.6"></div>
+  </div>
+  <script>
+    const tl=gsap.timeline({paused:true});
+    tl.fromTo("#race-hook-eyebrow",{opacity:1,x:-30},{opacity:1,x:0,duration:.28,ease:"power4.out"},0);
+    tl.fromTo("#race-hook-question",{opacity:0,y:24},{opacity:1,y:0,duration:.42,ease:"expo.out"},.35);
+    tl.fromTo("#race-hook-array",{opacity:0},{opacity:1,duration:.22},1.1);
+    gsap.utils.toArray("#race-hook-array .tile").forEach((tile,i)=>tl.fromTo(tile,{opacity:0,y:-52},{opacity:1,y:0,duration:.38,ease:"power3.out"},1.18+i*.08));
+    tl.fromTo("#race-hook-line",{scaleX:0,transformOrigin:"left center"},{scaleX:1,duration:.55,ease:"power3.out"},1.2);
+    tl.to("#race-hook-array",{x:420,duration:1.4,ease:"power3.inOut"},3);
+    tl.to("#race-hook-array",{opacity:.18,duration:.23,ease:"power2.in"},5.55);
+    window.__timelines["race-hook"]=tl;
+  </script>
+</template>

@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#171A1F; color:#F4F1EA; }
+    .title { position:absolute; left:112px; top:82px; font:800 58px/1 "Outfit"; }
+    .split { position:absolute; top:240px; width:820px; height:510px; border:3px solid #414650; border-radius:18px; }
+    .left { left:112px; }
+    .right { right:112px; }
+    .label { position:absolute; left:42px; top:38px; font:800 34px "Outfit"; }
+    .left .label { color:#F5A623; }
+    .right .label { color:#26C281; }
+    .partition { position:absolute; left:42px; right:42px; bottom:190px; height:90px; display:flex; gap:8px; }
+    .chunk { height:90px; display:grid; place-items:center; border-radius:10px; font:800 34px "JetBrains Mono"; }
+    .left .chunk { background:#35312A; color:#F5A623; }
+    .right .chunk { background:#26342F; color:#26C281; }
+    .metric { position:absolute; left:42px; bottom:45px; font:800 82px "JetBrains Mono"; }
+  </style>
+  <div id="root" data-composition-id="race-sorted" data-width="1920" data-height="1080">
+    <h2 id="sorted-title" class="title clip" data-start="0" data-duration="9.7">Duelo 2: los datos ya están ordenados</h2>
+    <section id="sorted-final" class="split left clip" data-start=".5" data-duration="9">
+      <div class="label">PIVOTE FINAL · DER = 8</div>
+      <div class="partition"><div class="chunk" style="flex:7">7 | 0</div><div class="chunk" style="flex:1">8</div></div>
+      <div id="sorted-final-metric" class="metric">28 COMP</div>
+    </section>
+    <section id="sorted-central" class="split right clip" data-start="1.2" data-duration="8.3">
+      <div class="label">PIVOTE CENTRAL · MEDIO = 4</div>
+      <div class="partition"><div class="chunk" style="flex:3">3</div><div class="chunk" style="flex:1">4</div><div class="chunk" style="flex:4">4</div></div>
+      <div id="sorted-central-metric" class="metric">13 COMP</div>
+    </section>
+  </div>
+  <script>
+    const tl=gsap.timeline({paused:true});
+    tl.fromTo("#sorted-title",{opacity:0,y:-24},{opacity:1,y:0,duration:.38,ease:"power4.out"},0);
+    tl.fromTo("#sorted-final",{opacity:0,x:-80},{opacity:1,x:0,duration:.55,ease:"power4.out"},.5);
+    tl.fromTo("#sorted-central",{opacity:0,x:80},{opacity:1,x:0,duration:.55,ease:"power4.out"},1.2);
+    tl.fromTo("#sorted-final-metric",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.5,ease:"back.out(2)"},3.2);
+    tl.to("#sorted-final-metric",{color:"#F5A623",duration:.25},3.7);
+    tl.fromTo("#sorted-central-metric",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.5,ease:"back.out(2)"},5.8);
+    tl.to("#sorted-central-metric",{color:"#26C281",duration:.25},6.2);
+    tl.to("#sorted-final-metric",{x:-12,duration:.12,yoyo:true,repeat:3,ease:"power1.inOut"},7);
+    window.__timelines["race-sorted"]=tl;
+  </script>
+</template>

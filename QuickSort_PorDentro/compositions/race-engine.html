@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#171A1F; color:#F4F1EA; }
+    .title { position:absolute; left:112px; top:96px; font:800 62px/1 "Outfit"; letter-spacing:-.03em; }
+    .code { position:absolute; left:112px; top:220px; width:760px; height:620px; border:3px solid #353941; border-radius:16px; padding:62px 54px; background:#20242A; font:700 31px/1.75 "JetBrains Mono"; }
+    .active { color:#26C281; }
+    .array { position:absolute; right:112px; top:290px; display:flex; gap:14px; }
+    .num { width:116px; height:116px; display:grid; place-items:center; border:3px solid #50555F; border-radius:14px; background:#24272D; font:800 44px "JetBrains Mono"; }
+    .pivot { border-color:#26C281; color:#26C281; }
+    .trace { position:absolute; right:112px; top:490px; width:850px; display:flex; gap:12px; }
+    .step { flex:1; height:150px; border:3px solid #50555F; border-radius:12px; display:grid; place-items:center; text-align:center; font:700 30px "JetBrains Mono"; }
+  </style>
+  <div id="root" data-composition-id="race-engine" data-width="1920" data-height="1080">
+    <h2 id="engine-title" class="title clip" data-start="0" data-duration="9.7">El motor Lomuto reparte antes de correr</h2>
+    <pre id="engine-code" class="code clip" data-start=".4" data-duration="9.2">for (j = izq; j &lt; der; j++) {
+  <span id="engine-active" class="active">comparaciones++;</span>
+  if (arr[j] &lt;= <b>pivote</b>) {
+    i++;
+    intercambiar(arr, i, j);
+  }
+}</pre>
+    <div id="engine-array" class="array clip" data-start="1.5" data-duration="7.9">
+      <div class="num">18</div><div class="num">7</div><div class="num">25</div><div class="num">4</div><div class="num">15</div><div class="num pivot">10</div>
+    </div>
+    <div id="engine-trace" class="trace clip" data-start="3.2" data-duration="6">
+      <div class="step">j=1<br>7 ≤ 10<br>swap</div>
+      <div class="step">j=3<br>4 ≤ 10<br>swap</div>
+      <div class="step">final<br>i+1=2</div>
+    </div>
+  </div>
+  <script>
+    const tl=gsap.timeline({paused:true});
+    tl.fromTo("#engine-title",{opacity:0,y:-24},{opacity:1,y:0,duration:.38,ease:"power4.out"},0);
+    tl.fromTo("#engine-code",{opacity:0,x:-40},{opacity:1,x:0,duration:.5,ease:"power4.out"},.4);
+    tl.fromTo("#engine-array",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:"expo.out"},1.5);
+    tl.fromTo("#engine-trace",{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:"expo.out"},3.2);
+    tl.to("#engine-active",{opacity:.35,duration:.12,yoyo:true,repeat:5},4);
+    tl.to("#engine-trace .step",{borderColor:"#26C281",duration:.25,stagger:.5,ease:"power2.out"},4.2);
+    tl.to("#engine-array",{x:-70,duration:.8,ease:"power3.inOut"},7);
+    window.__timelines["race-engine"]=tl;
+  </script>
+</template>
