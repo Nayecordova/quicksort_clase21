@@ -11,6 +11,7 @@ public class MetricasQuickSort {
         this.intercambios = intercambios;
     }
 
+    
     public int[] getDatosOrdenados() {
         return datosOrdenados;
     }
